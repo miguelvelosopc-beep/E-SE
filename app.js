@@ -54,42 +54,14 @@ $("#feedback-close").addEventListener("click",()=>feedbackDialog.close());
 feedbackDialog.addEventListener("click",e=>{if(e.target===feedbackDialog)feedbackDialog.close()});
 
 
-/* Navegação por abas: mantém as ferramentas principais separadas e acessíveis. */
-const workspaceTabs = [...document.querySelectorAll(".workspace-tab")];
-const workspacePanels = [...document.querySelectorAll("[data-tab-panel]")];
-function openWorkspaceTab(name, updateHash = false) {
-  const target = workspaceTabs.find(tab => tab.dataset.tab === name);
-  if (!target) return;
-  workspaceTabs.forEach(tab => {
-    const selected = tab === target;
-    tab.classList.toggle("active", selected);
-    tab.setAttribute("aria-selected", String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-  });
-  workspacePanels.forEach(panel => {
-    const selected = panel.dataset.tabPanel === name;
-    panel.hidden = !selected;
-    panel.classList.toggle("active", selected);
-  });
-  if (updateHash) history.replaceState(null, "", "#" + ({
-    explorar: "explorar", historia: "montar-historia", criar: "criar", recursos: "como-funciona"
-  }[name] || ""));
+
+const workspaceTabs=[...document.querySelectorAll(".sidebar-link")];
+const workspacePanels=[...document.querySelectorAll("[data-tab-panel]")];
+function openWorkspaceTab(name,updateHash=false){
+ const target=workspaceTabs.find(tab=>tab.dataset.tab===name);if(!target)return;
+ workspaceTabs.forEach(tab=>{const selected=tab===target;tab.classList.toggle("active",selected);tab.setAttribute("aria-selected",String(selected));tab.tabIndex=selected?0:-1});
+ workspacePanels.forEach(panel=>{const selected=panel.dataset.tabPanel===name;panel.hidden=!selected;panel.classList.toggle("active",selected)});
+ if(updateHash)history.replaceState(null,"","#"+({explorar:"explorar",historia:"montar-historia",criar:"criar",ideias:"inspiracoes",como:"como-funciona",novidades:"novidades"}[name]||""));
 }
-workspaceTabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => openWorkspaceTab(tab.dataset.tab, true));
-  tab.addEventListener("keydown", event => {
-    if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const next = event.key === "Home" ? 0 : event.key === "End" ? workspaceTabs.length - 1 :
-      (index + (event.key === "ArrowRight" ? 1 : -1) + workspaceTabs.length) % workspaceTabs.length;
-    workspaceTabs[next].focus();
-    openWorkspaceTab(workspaceTabs[next].dataset.tab, true);
-  });
-});
-document.querySelectorAll("[data-open-tab]").forEach(link => link.addEventListener("click", () => {
-  openWorkspaceTab(link.dataset.openTab, true);
-}));
-document.querySelectorAll(".topbar nav a[href^='#']").forEach(link => link.addEventListener("click", event => {
-  const target = link.dataset.openTab;
-  if (target) { event.preventDefault(); openWorkspaceTab(target, true); document.querySelector(".workspace-nav").scrollIntoView({behavior:"smooth"}); }
-}));
+workspaceTabs.forEach((tab,index)=>{tab.addEventListener("click",()=>openWorkspaceTab(tab.dataset.tab,true));tab.addEventListener("keydown",event=>{if(!["ArrowDown","ArrowUp","Home","End"].includes(event.key))return;event.preventDefault();const next=event.key==="Home"?0:event.key==="End"?workspaceTabs.length-1:(index+(event.key==="ArrowDown"?1:-1)+workspaceTabs.length)%workspaceTabs.length;workspaceTabs[next].focus();openWorkspaceTab(workspaceTabs[next].dataset.tab,true)})});
+document.querySelectorAll("[data-open-tab]").forEach(link=>link.addEventListener("click",()=>openWorkspaceTab(link.dataset.openTab,true)));
