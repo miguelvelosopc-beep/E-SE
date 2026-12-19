@@ -12,14 +12,20 @@ Abra `index.html` no navegador. Para desenvolvimento, também pode usar qualquer
 - Cenário em destaque e catálogo por categoria, com ilustrações SVG originais.
 - Galeria de ideias clicáveis para preencher o criador de cenários.
 - Prévia visual da futura simulação de internet alternativa.
-- Narrativas com escolhas e finais alternativos.\n- Criador de histórias em cinco capítulos, com consequências entre decisões.\n- Retrospectiva E-SE Wrapped com link compartilhável, visualização por link e cartão PNG.\n- Montador de histórias em cinco capítulos, com decisões ramificadas e retrospectiva personalizada no estilo Wrapped.\n- Histórico local das últimas dez histórias concluídas e opção de copiar a retrospectiva.
+- Narrativas com escolhas e finais alternativos.
+- Criador de histórias em cinco capítulos, com consequências entre decisões.
+- Retrospectiva E-SE Wrapped com link compartilhável, visualização por link e cartão PNG.
+- Montador de histórias em cinco capítulos, com decisões ramificadas e retrospectiva personalizada no estilo Wrapped.
+- Histórico local das últimas dez histórias concluídas e opção de copiar a retrospectiva.
 - Votação local para comparar escolhas neste dispositivo.
 - Criador de cenários local com pré-visualização.
 - Central de feedback com formulários públicos do GitHub para bugs e sugestões.
 - Seção demonstrativa da futura IA: texto, imagens geradas e simulação de internet (ainda não conectados).
 - Pesquisa e filtros.
 - Aviso de cookies com preferências; nenhuma ferramenta de analytics é carregada nesta versão.
-- Layout responsivo, navegação por teclado, rótulos e foco visível.\n- Manifesto de instalação, ícone e cache offline básico (PWA).\n- Metadados para compartilhamento social, robots.txt e sitemap.xml.
+- Layout responsivo, navegação por teclado, rótulos e foco visível.
+- Manifesto de instalação, ícone e cache offline básico (PWA).
+- Metadados para compartilhamento social, robots.txt e sitemap.xml.
 
 ## Estrutura
 - `index.html`: estrutura e telas.
@@ -28,7 +34,10 @@ Abra `index.html` no navegador. Para desenvolvimento, também pode usar qualquer
 - `legal/`: documentos informativos iniciais.
 - `.github/ISSUE_TEMPLATE/`: formulários de bug e sugestão.
 
-## Domínio e publicação\nConsulte [docs/dominio-e-publicacao.md](docs/dominio-e-publicacao.md) para endereço GitHub Pages, requisitos do Registro.br e configuração de DNS. O domínio próprio ainda não foi registrado nem verificado.\n\n## Antes de publicar ou monetizar
+## Domínio e publicação
+Consulte [docs/dominio-e-publicacao.md](docs/dominio-e-publicacao.md) para endereço GitHub Pages, requisitos do Registro.br e configuração de DNS. O domínio próprio ainda não foi registrado nem verificado.
+
+## Antes de publicar ou monetizar
 Os documentos legais são modelos iniciais e contêm campos que precisam ser preenchidos com dados verdadeiros. Revise-os com profissional qualificado conforme o país/estado de operação, especialmente LGPD, direitos autorais, pagamentos, reembolsos e regras para menores. Não anuncie conformidade jurídica garantida.
 
 ## Privacidade e dados
