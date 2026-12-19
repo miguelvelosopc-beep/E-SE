@@ -22,46 +22,104 @@ $("#surprise-idea").addEventListener("click",()=>{const idea=ideaBank[Math.floor
 $("#create-form").addEventListener("submit",e=>{e.preventDefault();const title=$("#new-title").value.trim(),description=$("#new-description").value.trim(),category=$("#new-category").value;if(!title||!description)return;const custom=JSON.parse(localStorage.getItem("ese-custom")||"[]");custom.push({id:"custom-"+Date.now(),title,description,category,choices:[{label:"Imaginar uma consequência positiva",result:"Você escolheu explorar o lado promissor dessa realidade. Agora pense nos desafios que também poderiam surgir."},{label:"Pensar nos desafios",result:"Toda mudança traz consequências inesperadas. Que soluções poderiam tornar essa realidade melhor?"}]});localStorage.setItem("ese-custom",JSON.stringify(custom));e.target.reset();activeFilter="Todos";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="Todos"));renderCards();$("#explorar").scrollIntoView({behavior:"smooth"});});
 
 const storyBlueprint=[
-{kicker:"O CHAMADO",title:"Tudo começou com uma escolha.",text:"Uma situação inesperada apareceu diante de {hero}. Ninguém sabia o que viria depois. O primeiro passo precisava ser dado.",options:[["Seguir a pista desconhecida","curiosidade","Você decidiu descobrir o que havia além do caminho conhecido."],["Proteger quem estava por perto","coragem","Você colocou as pessoas importantes em primeiro lugar."],["Planejar antes de agir","estratégia","Você observou os detalhes e preparou o próximo movimento."]]},
-{kicker:"PRIMEIRA VIRADA",title:"O mundo respondeu.",text:"A decisão mudou o rumo dos acontecimentos. Uma oportunidade surgiu, mas também trouxe um desafio que não estava nos planos.",options:[["Aceitar o desafio de frente","coragem","Você encarou a dificuldade sem deixar que ela escolhesse por você."],["Procurar aliados","amizade","Você entendeu que ninguém precisa enfrentar tudo sozinho."],["Encontrar uma solução inesperada","criatividade","Você transformou um obstáculo em uma possibilidade nova."]]},
-{kicker:"O MOMENTO DECISIVO",title:"Nem tudo saiu como esperado.",text:"As pistas apontavam para uma verdade maior. {hero} precisou decidir o que realmente importava.",options:[["Dizer a verdade, mesmo sendo difícil","integridade","Você escolheu a honestidade, mesmo sem saber como seria recebida."],["Arriscar tudo por um ideal","ousadia","Você apostou no que acreditava e aceitou a responsabilidade."],["Mudar de plano e recomeçar","resiliência","Você mostrou que mudar de direção também pode ser uma forma de força."]]},
-{kicker:"A GRANDE REVELAÇÃO",title:"Agora tudo fazia sentido.",text:"As escolhas anteriores se conectaram. O maior desafio não era apenas vencer: era decidir que tipo de pessoa {hero} queria ser.",options:[["Compartilhar a conquista","generosidade","Você abriu espaço para que outras pessoas também brilhassem."],["Assumir a liderança","liderança","Você tomou a frente e ajudou a dar direção ao grupo."],["Escolher um caminho próprio","independência","Você respeitou sua própria visão, mesmo que fosse diferente."]]},
-{kicker:"O ÚLTIMO CAPÍTULO",title:"Chegou a hora de escrever o final.",text:"A jornada chegou ao ponto sem volta. O mundo estava diferente — e {hero} também.",options:[["Construir um novo começo","esperança","Você transformou o fim de uma etapa no início de outra."],["Deixar um legado","propósito","Você escolheu fazer com que a jornada significasse algo para o futuro."],["Partir rumo ao desconhecido","aventura","Você aceitou que algumas histórias continuam depois da última página."]]}
+ {kicker:"O CHAMADO",title:"A primeira rachadura na realidade",beats:["Um sinal impossível aparece e muda a rotina de {hero}.","Uma mensagem chega de uma origem que ninguém consegue explicar.","O lugar onde {hero} vive começa a apresentar acontecimentos que desafiam qualquer explicação."],choices:[["Investigar sem contar a ninguém","curiosidade","Você encontra uma pista escondida, mas percebe que alguém também está seguindo o mesmo rastro."],["Chamar {companion} para ajudar","amizade","Vocês descobrem que duas pessoas observaram detalhes diferentes do mesmo acontecimento."],["Avisar quem pode proteger o lugar","prudência","A situação fica sob controle por enquanto, mas algumas respostas passam a ser mantidas em segredo."]]},
+ {kicker:"A PRIMEIRA VIRADA",title:"Uma descoberta muda as regras",beats:["A investigação revela uma passagem para um lugar que não deveria existir.","A pista leva a um grupo que conhece parte da verdade — e não confia facilmente em visitantes.","Uma experiência inesperada mostra que a mudança está se espalhando muito além do primeiro local."],choices:[["Aceitar a missão arriscada","ousadia","Você ganha acesso ao próximo passo, mas assume uma responsabilidade que não pode simplesmente abandonar."],["Negociar uma aliança","diplomacia","Um aliado improvável oferece ajuda. A confiança ainda é frágil e precisará ser conquistada."],["Procurar uma saída alternativa","criatividade","Você encontra uma solução que ninguém havia considerado e abre uma rota menos previsível."]]},
+ {kicker:"O MOMENTO DECISIVO",title:"Nem toda verdade vem sem custo",beats:["Uma pessoa próxima revela que sabia mais do que contou.","A descoberta coloca dois grupos importantes em lados opostos.","O plano começa a falhar e {hero} precisa escolher o que vale a pena preservar."],choices:[["Contar toda a verdade","integridade","A revelação provoca uma reação difícil, mas impede que a mentira controle as próximas decisões."],["Proteger alguém importante","lealdade","Você evita uma consequência imediata para essa pessoa, mas terá de lidar com o preço da escolha."],["Mudar o plano no último instante","resiliência","A equipe perde a vantagem inicial, porém encontra uma oportunidade de recomeçar com mais informações."]]},
+ {kicker:"A GRANDE REVELAÇÃO",title:"As peças finalmente se conectam",beats:["As pistas mostram que o acontecimento inicial era apenas parte de algo muito maior.","A origem da mudança é revelada, junto com uma consequência que ninguém havia previsto.","O grupo descobre que a solução depende de pessoas que antes pareciam estar em lados opostos."],choices:[["Unir os grupos rivais","cooperação","Pessoas que não se ouviam começam a trabalhar juntas, mesmo sem esquecer os conflitos anteriores."],["Assumir a liderança","liderança","Você organiza o grupo e define prioridades. Agora todos esperam que suas decisões tenham direção."],["Revelar a descoberta ao mundo","transparência","A informação deixa de pertencer a poucos. A reação pública muda completamente o cenário."]]},
+ {kicker:"O ÚLTIMO CAPÍTULO",title:"O futuro depende da última escolha",beats:["A última oportunidade aparece, mas não existe uma solução sem consequências.","O destino do lugar e das pessoas envolvidas está prestes a ser definido.","Chega o momento de decidir o que ficará depois que a jornada terminar."],choices:[["Construir um novo começo","esperança","Você transforma a crise em um projeto de futuro e deixa espaço para que outras pessoas participem."],["Garantir que ninguém seja esquecido","propósito","Você escolhe preservar histórias, vínculos e aprendizados para que a mudança não apague quem veio antes."],["Partir para descobrir o que existe além","aventura","Você encerra esta etapa sem tratar o desconhecido como uma ameaça: a próxima jornada já começou."]]}
 ];
+const genreWorlds={
+ "fantasia":{place:"um reino onde a magia faz parte da vida cotidiana",threat:"um feitiço antigo está alterando as regras do reino",object:"um mapa que muda quando alguém toma uma decisão",detail:"runas, criaturas e pactos antigos"},
+ "mistério":{place:"uma cidade onde todos parecem esconder alguma coisa",threat:"um caso arquivado voltou a produzir pistas",object:"um registro apagado que reaparece em diferentes lugares",detail:"depoimentos contraditórios, códigos e pistas"},
+ "ficção científica":{place:"uma colônia tecnológica em um futuro distante",threat:"um sistema central começou a prever eventos impossíveis",object:"um arquivo de dados vindo de uma origem desconhecida",detail:"drones, interfaces e descobertas científicas"},
+ "aventura":{place:"uma região isolada que quase ninguém conseguiu mapear",threat:"uma expedição desaparecida deixou um aviso",object:"uma bússola que aponta para algo que ainda não existe",detail:"trilhas, ruínas e desafios de exploração"},
+ "cotidiano":{place:"uma cidade comum prestes a passar por uma grande transformação",threat:"uma decisão local pode mudar a vida de muita gente",object:"uma carta que conecta pessoas que nunca se conheceram",detail:"amizades, rotina e escolhas que parecem pequenas"},
+ "terror leve":{place:"um lugar silencioso onde os acontecimentos parecem fora de ordem",threat:"um padrão estranho se repete sempre que alguém tenta ignorá-lo",object:"uma gravação com uma mensagem que ninguém lembra de ter feito",detail:"silêncios, sinais e suspense psicológico"}
+};
+const moodLines={
+ "Épico e emocionante":"O clima é grandioso: cada decisão parece ecoar muito além do momento presente.",
+ "Engraçado e caótico":"Mesmo nos momentos tensos, coincidências absurdas e reações inesperadas deixam tudo imprevisível.",
+ "Sombrio e misterioso":"Há algo inquietante em cada detalhe, e nem todas as respostas parecem confiáveis.",
+ "Esperançoso e inspirador":"Pequenos gestos de coragem e cooperação mostram que ainda existe espaço para mudar o futuro.",
+ "Cheio de reviravoltas":"As certezas duram pouco: uma informação nova pode transformar completamente o sentido de uma cena."
+};
 let activeStory=null;
 const storyForm=$("#story-form"),storyPlay=$("#story-play"),storyRecap=$("#story-recap");
-function beginStory(e){e.preventDefault();activeStory={name:$("#story-name").value.trim(),hero:$("#story-hero").value.trim(),genre:$("#story-genre").value,mood:$("#story-mood").value,step:0,choices:[]};storyForm.hidden=true;storyRecap.hidden=true;storyPlay.hidden=false;renderStoryStep();storyPlay.scrollIntoView({behavior:"smooth",block:"start"})}
+function beginStory(e){
+ e.preventDefault();
+ const genre=$("#story-genre").value,world=genreWorlds[genre]||genreWorlds["aventura"];
+ activeStory={name:$("#story-name").value.trim(),hero:$("#story-hero").value.trim(),companion:$("#story-companion").value.trim()||"uma pessoa aliada",setting:$("#story-setting").value.trim()||world.place,genre,mood:$("#story-mood").value,world,step:0,choices:[]};
+ storyForm.hidden=true;storyRecap.hidden=true;storyPlay.hidden=false;renderStoryStep();storyPlay.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function renderStoryStep(){
- const step=storyBlueprint[activeStory.step],hero=activeStory.hero,genre=activeStory.genre,mood=activeStory.mood;
- const previous=activeStory.choices[activeStory.step-1],history=activeStory.choices;
- const details=[
- "O cenário ganha vida ao redor de "+hero+": sons, lugares, pessoas e pequenos sinais revelam que algo está prestes a mudar. Cada detalhe pode se tornar importante mais adiante.",
- "A decisão começa a repercutir. Pessoas próximas reagem de maneiras diferentes, surge uma oportunidade inesperada e um obstáculo obriga "+hero+" a adaptar os planos.",
- "As pistas se conectam e mostram que a situação é maior do que parecia. Agora existem consequências para outras pessoas, compromissos difíceis e algo valioso em jogo.",
- "As escolhas anteriores se encontram. Relações foram fortalecidas ou abaladas, recursos mudaram de mãos e o grupo precisa encarar o resultado do caminho que construiu.",
- "O último passo define o futuro dessa realidade. A decisão afetará quem acompanhou "+hero+", o destino desse universo e a lembrança que ficará da jornada."
+ const s=activeStory,step=storyBlueprint[s.step],hero=s.hero,companion=s.companion,history=s.choices;
+ const beat=step.beats[s.step%step.beats.length];
+ const previous=history[history.length-1];
+ const progression=[
+ "O primeiro sinal aparece em "+s.setting+". Entre "+s.world.detail+", um detalhe chama a atenção de "+hero+".",
+ "A investigação leva a uma nova área de "+s.setting+". "+s.world.threat.charAt(0).toUpperCase()+s.world.threat.slice(1)+".",
+ "A situação fica mais pessoal: "+companion+" também passa a ser afetado pelas consequências. "+s.mood+".",
+ "As decisões anteriores começam a produzir resultados visíveis. O que parecia uma sequência de coincidências revela uma ligação.",
+ "Tudo converge para "+s.world.object+". O destino de "+s.setting+" depende do que "+hero+" decidir fazer agora."
  ];
- const continuity=history.length?" Até aqui, as decisões foram: "+history.map(c=>c.label.toLowerCase()).join("; ")+". Elas continuam influenciando os acontecimentos.":"";
- $("#story-step-label").textContent="CAPÍTULO "+String(activeStory.step+1).padStart(2,"0");
- $("#story-progress-text").textContent=activeStory.step+" de 5 escolhas";
- $("#story-progress-bar").style.width=(activeStory.step/5*100)+"%";
- $("#story-chapter-kicker").textContent=step.kicker+" · "+genre.toUpperCase();
+ $("#story-step-label").textContent="CAPÍTULO "+String(s.step+1).padStart(2,"0");
+ $("#story-progress-text").textContent=s.step+" de 5 escolhas";
+ $("#story-progress-bar").style.width=(s.step/5*100)+"%";
+ $("#story-chapter-kicker").textContent=step.kicker+" · "+s.genre.toUpperCase();
  $("#story-chapter-title").textContent=step.title;
- $("#story-chapter-text").textContent=step.text.replaceAll("{hero}",hero)+" "+details[activeStory.step]+" O tom "+mood.toLowerCase()+" aparece nas reações, nos diálogos e na tensão desta etapa."+continuity+(previous?" A escolha anterior — "+previous.label.toLowerCase()+" — ainda produz efeitos: "+previous.result:"");
+ const opening=beat.replaceAll("{hero}",hero);
+ const relation=s.companion!=="uma pessoa aliada"?" "+companion+" está envolvido nesta etapa, e a relação entre vocês pode mudar conforme as decisões.":"";
+ const prior=previous?" A escolha anterior — "+previous.label+" — deixou uma consequência: "+previous.result:"";
+ $("#story-chapter-text").textContent=opening+" "+progression[s.step]+" "+moodLines[s.mood]+relation+prior+" O cenário não fica parado: cada capítulo avança a situação e altera o que está em jogo.";
  const options=$("#story-options");options.innerHTML="";
- step.options.forEach((option,index)=>{
+ step.choices.forEach((option,index)=>{
+  const label=option[0].replaceAll("{companion}",companion);
   const button=document.createElement("button");button.type="button";button.className="story-option";
   const number=document.createElement("span");number.textContent="0"+(index+1);
-  const label=document.createElement("strong");label.textContent=option[0];
-  const hint=document.createElement("small");hint.textContent="Escolher e descobrir a consequência ↗";
-  button.append(number,label,hint);
+  const strong=document.createElement("strong");strong.textContent=label;
+  const hint=document.createElement("small");hint.textContent="Ver consequência desta decisão ↗";
+  button.append(number,strong,hint);
   button.addEventListener("click",()=>{
-   activeStory.choices.push({label:option[0],trait:option[1],result:option[2],chapter:step.kicker,detail:"A decisão de "+hero+" altera prioridades, relações e os próximos acontecimentos. "+option[2]});
-   activeStory.step++;if(activeStory.step===storyBlueprint.length)finishStory();else renderStoryStep();
+   const consequence=option[2].replaceAll("{companion}",companion);
+   s.choices.push({label,trait:option[1],result:consequence,chapter:step.kicker,detail:"A decisão de "+hero+" altera prioridades, relações e os próximos acontecimentos. "+consequence});
+   s.step++;if(s.step===storyBlueprint.length)finishStory();else renderStoryStep();
   });
   options.append(button);
  });
-}function finishStory(){storyPlay.hidden=true;storyRecap.hidden=false;const s=activeStory,traits=s.choices.map(c=>c.trait);const counts=traits.reduce((acc,t)=>(acc[t]=(acc[t]||0)+1,acc),{});const dominant=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];const strongest=s.choices.find(c=>c.trait===dominant)||s.choices[0];$("#recap-title").textContent=s.name;$("#recap-intro").textContent=s.hero+" viveu uma jornada de "+s.genre+", com um clima "+s.mood.toLowerCase()+". Foram cinco decisões — e nenhuma delas foi por acaso.";const stats=$("#recap-stats");stats.innerHTML="";[["05","CAPÍTULOS"],["05","ESCOLHAS"],[String(new Set(traits).size).padStart(2,"0"),"QUALIDADES EM AÇÃO"]].forEach(item=>{const box=document.createElement("div");const big=document.createElement("b");big.textContent=item[0];const small=document.createElement("span");small.textContent=item[1];box.append(big,small);stats.append(box)});const journey=$("#recap-journey");journey.innerHTML="<h4>OS CAPÍTULOS DA SUA JORNADA</h4>";s.choices.forEach((choice,index)=>{const item=document.createElement("article");item.className="journey-item";const chapter=document.createElement("span");chapter.textContent="CAPÍTULO 0"+(index+1)+" · "+choice.chapter;const heading=document.createElement("strong");heading.textContent=choice.label;const detail=document.createElement("p");detail.textContent=choice.result;item.append(chapter,heading,detail);journey.append(item)});$("#recap-highlight-title").textContent=strongest.label;$("#recap-highlight-text").textContent=strongest.result;const final=s.choices[4];$("#recap-ending-title").textContent=final.label;$("#recap-ending-text").textContent=final.result+" A história termina aqui, mas o que você construiu continua fazendo parte do seu universo.";const history=JSON.parse(localStorage.getItem("ese-story-history")||"[]");history.unshift({name:s.name,hero:s.hero,genre:s.genre,ending:final.label,date:new Date().toISOString()});localStorage.setItem("ese-story-history",JSON.stringify(history.slice(0,10)));localStorage.setItem("ese-last-story",JSON.stringify(s));$("#story-progress-bar").style.width="100%";storyRecap.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function finishStory(){
+ storyPlay.hidden=true;storyRecap.hidden=false;const s=activeStory,traits=s.choices.map(c=>c.trait);
+ const counts=traits.reduce((acc,t)=>(acc[t]=(acc[t]||0)+1,acc),{});
+ const dominant=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+ const strongest=s.choices.find(c=>c.trait===dominant)||s.choices[0];
+ const final=s.choices[4];
+ const endings={
+  "esperança":"O lugar que parecia condenado encontra uma possibilidade de reconstrução. Nem tudo volta a ser como antes, mas agora existe um futuro que pode ser escolhido.",
+  "propósito":"A jornada deixa um legado: pessoas diferentes passam a conhecer a verdade e a carregar adiante o que foi aprendido.",
+  "aventura":"A última porta se abre. A história termina neste mundo, mas começa uma nova expedição para além do que era conhecido.",
+  "liderança":"O grupo aceita um novo acordo e começa a reconstruir suas regras. A liderança de "+s.hero+" será lembrada como o ponto de virada.",
+  "cooperação":"Os antigos lados rivais criam uma aliança difícil, porém real. O futuro passa a depender de decisões compartilhadas.",
+  "transparência":"A verdade chega a todos. A reação é intensa, mas ninguém precisa mais decidir com base em informações escondidas.",
+  "lealdade":"O vínculo que "+s.hero+" decidiu proteger resiste à crise e se torna uma das bases do novo começo.",
+  "integridade":"A verdade muda o rumo dos acontecimentos. A confiança precisa ser reconstruída, mas agora existe uma base honesta para isso.",
+  "resiliência":"O plano original deixa de existir, mas a adaptação abre um caminho que antes ninguém conseguia enxergar."
+ };
+ $("#recap-title").textContent=s.name;
+ $("#recap-intro").textContent=s.hero+" viveu uma jornada de "+s.genre+" em "+s.setting+". "+s.mood+". Cinco decisões mudaram relações, abriram caminhos e definiram o destino desse universo.";
+ const stats=$("#recap-stats");stats.innerHTML="";
+ [["05","CAPÍTULOS"],["05","ESCOLHAS"],[String(new Set(traits).size).padStart(2,"0"),"TRAÇOS EM AÇÃO"]].forEach(item=>{const box=document.createElement("div"),big=document.createElement("b"),small=document.createElement("span");big.textContent=item[0];small.textContent=item[1];box.append(big,small);stats.append(box)});
+ const journey=$("#recap-journey");journey.innerHTML="<h4>OS CAPÍTULOS DA SUA JORNADA</h4>";
+ s.choices.forEach((choice,index)=>{const item=document.createElement("article");item.className="journey-item";const chapter=document.createElement("span"),heading=document.createElement("strong"),detail=document.createElement("p");chapter.textContent="CAPÍTULO 0"+(index+1)+" · "+choice.chapter;heading.textContent=choice.label;detail.textContent=choice.result;item.append(chapter,heading,detail);journey.append(item)});
+ $("#recap-highlight-title").textContent=strongest.label;
+ $("#recap-highlight-text").textContent=strongest.result+" Essa decisão representa o traço mais recorrente da sua jornada: "+dominant+".";
+ $("#recap-ending-title").textContent=final.label;
+ $("#recap-ending-text").textContent=(endings[final.trait]||final.result)+" "+final.result+" "+s.hero+" termina esta etapa em "+s.setting+", mas as consequências continuam.";
+ const history=JSON.parse(localStorage.getItem("ese-story-history")||"[]");
+ history.unshift({name:s.name,hero:s.hero,genre:s.genre,ending:final.label,date:new Date().toISOString()});
+ localStorage.setItem("ese-story-history",JSON.stringify(history.slice(0,10)));
+ localStorage.setItem("ese-last-story",JSON.stringify(s));
+ $("#story-progress-bar").style.width="100%";storyRecap.scrollIntoView({behavior:"smooth",block:"start"});
+}
 storyForm.addEventListener("submit",beginStory);
 $("#story-restart").addEventListener("click",()=>{storyRecap.hidden=true;storyPlay.hidden=true;storyForm.hidden=false;storyForm.reset();$("#montar-historia").scrollIntoView({behavior:"smooth"})});
 $("#story-copy").addEventListener("click",()=>{if(!activeStory)return;const s=activeStory;const lines=["E-SE WRAPPED — "+s.name,"Personagem: "+s.hero,"Universo: "+s.genre,"Clima: "+s.mood,"",...s.choices.map((c,i)=>(i+1)+". "+c.chapter+": "+c.label+" — "+c.result),"","Meu final: "+s.choices[4].label];const value=lines.join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>{$("#story-copy").textContent="Copiado ✓"}).catch(()=>window.prompt("Copie sua retrospectiva:",value))}else window.prompt("Copie sua retrospectiva:",value)});
