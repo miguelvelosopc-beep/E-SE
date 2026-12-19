@@ -125,3 +125,56 @@
 .app-content .story-maker{margin-bottom:20px}
 @media(max-width:900px){.app-shell{grid-template-columns:205px minmax(0,1fr);gap:15px;padding:0 14px}.sidebar{padding:15px 9px}.sidebar-link{font-size:12px;padding:11px 9px}}
 @media(max-width:700px){.app-shell{display:block;padding:0 12px;margin-bottom:45px}.sidebar{position:sticky;z-index:8;top:0;min-height:0;margin:0 -12px 12px;padding:9px 10px;border-radius:0 0 15px 15px;border-left:0;border-right:0;border-top:0;box-shadow:0 8px 25px #0005}.sidebar-heading,.sidebar-bottom{display:none}.sidebar-nav{display:flex;flex-direction:row;overflow-x:auto;gap:6px;padding:1px 0 3px;scrollbar-width:thin}.sidebar-group-label{display:none}.sidebar-link{flex:0 0 auto;width:auto;white-space:nowrap;padding:9px 12px;font-size:11px}.sidebar-icon{width:19px;height:19px}.app-content .daily-section,.app-content .explore-section,.app-content .inspiration-section,.app-content .how-section,.app-content .create-section{padding-left:8px;padding-right:8px}.app-content .story-maker{padding:30px 18px}}
+
+/* Direção visual E-SE: editorial, alto contraste e hierarquia clara */
+:root{--bg:#090b13;--panel:#131827;--panel2:#1b2235;--text:#f7f7fb;--muted:#a4acc0;--line:#293149;--accent:#c7ff5e;--purple:#ad91ff}
+body{background:radial-gradient(ellipse at 78% 2%,#37245a55 0,transparent 34%),radial-gradient(ellipse at 5% 25%,#173b4b35 0,transparent 30%),#090b13}
+.topbar{max-width:1500px;height:76px;border-bottom-color:#ffffff12}
+.brand{font-size:25px}.brand-mark{width:36px;height:36px;border-radius:12px;box-shadow:0 0 28px #c7ff5e38}
+.topbar nav{gap:27px}
+.app-shell{width:min(1500px,100%);grid-template-columns:236px minmax(0,1fr);gap:28px;padding:22px 30px 0}
+.sidebar{top:16px;min-height:calc(100vh - 32px);background:linear-gradient(160deg,#171d2eec,#101522f5);border-color:#ffffff16;box-shadow:0 20px 65px #0005}
+.sidebar-heading{padding-bottom:19px}.sidebar-kicker{color:#c7ff5e}.sidebar-link{min-height:46px;font-size:13px;border-radius:12px}.sidebar-link.active{background:linear-gradient(100deg,#c7ff5e20,#ad91ff18);border-color:#c7ff5e70;color:#eaffc9;box-shadow:inset 3px 0 #c7ff5e}
+.app-content>.hero{max-width:none;min-height:440px;padding:52px 32px 42px;margin:0 0 24px;grid-template-columns:1.08fr .92fr;gap:22px;border:1px solid #ffffff13;border-radius:27px;background:linear-gradient(120deg,#171c2c 0%,#121727 55%,#211a39 100%);position:relative;overflow:hidden}
+.app-content>.hero:after{content:"";position:absolute;inset:auto -80px -170px auto;width:440px;height:440px;border-radius:50%;border:1px solid #ad91ff30;box-shadow:0 0 0 35px #ad91ff08,0 0 0 75px #ad91ff05;pointer-events:none}
+.app-content .hero-copy{position:relative;z-index:1}
+.app-content .hero h1{font-size:clamp(44px,5.2vw,74px);line-height:.99;letter-spacing:-4.5px;margin:22px 0}
+.app-content .hero-text{font-size:15px;line-height:1.8;max-width:520px;color:#c1c8d8}
+.app-content .hero-actions{gap:20px;flex-wrap:wrap}
+.button{border-radius:12px;min-height:46px;transition:transform .18s,box-shadow .18s,background .18s}
+.button-primary{background:var(--accent);color:#10130d;box-shadow:0 8px 28px #c7ff5e25}
+.button-primary:hover{transform:translateY(-2px);box-shadow:0 12px 35px #c7ff5e38}
+.button-outline{border-color:#4a536b}
+.app-content .hero-stats{margin-top:38px;gap:19px}.hero-stats strong{font-size:25px;color:#fff}.hero-stats small{color:#a7b0c4}
+.app-content .hero-art{height:320px;z-index:1}
+.app-content .planet-main{width:150px;height:150px;background:radial-gradient(circle at 30% 25%,#f2eaff,#ad91ff 45%,#58438f);box-shadow:0 0 95px #ad91ff75}
+.app-content .orbit{border-color:#ad91ff65}
+.app-content .orbit-three{border-color:#c7ff5e38}
+.app-content .daily-section,.app-content .explore-section{padding-top:30px;padding-bottom:35px}
+.daily-card{min-height:310px;padding:42px 46px;background:radial-gradient(circle at 90% 20%,#c7ff5e16,transparent 25%),linear-gradient(115deg,#282144,#171d30 72%);border-color:#ad91ff66;box-shadow:0 20px 55px #0003}
+.daily-card h2{font-size:clamp(28px,3.5vw,43px);max-width:740px;letter-spacing:-1.4px}
+.daily-card p{font-size:14px;line-height:1.7}.tag-hot{background:var(--accent);color:#10130d}
+.section-heading{margin-bottom:24px}.section-heading h2{font-size:clamp(29px,3.2vw,41px)}
+.explore-tools{align-items:center}.search-wrap{background:#111725;border-color:#38415a;border-radius:13px}.filter{padding:9px 15px;border-radius:10px;font-weight:700}.filter.active{background:var(--accent);color:#10130d}
+.scenario-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.scenario-card{position:relative;min-height:270px;padding:17px;background:linear-gradient(155deg,#1a2234,#121827);border-color:#ffffff13;border-radius:18px;overflow:hidden}
+.scenario-card:hover{border-color:#c7ff5e88;transform:translateY(-4px);box-shadow:0 16px 35px #0004}
+.card-art{height:132px;margin:-17px -17px 17px;border-radius:0;background:#20283b}
+.card-art:after{content:"";position:absolute;left:0;right:0;top:95px;height:40px;background:linear-gradient(transparent,#1a2234)}
+.scenario-card h3{font-size:20px;line-height:1.2}.scenario-card p{font-size:12px;line-height:1.65}
+.card-link{padding:10px 0;text-align:left}.story-maker,.create-section,.ai-preview{border-radius:24px}
+.story-maker{background:radial-gradient(circle at 100% 0,#ad91ff1b,transparent 30%),linear-gradient(145deg,#171e30,#101522);border-color:#ad91ff55}
+.story-heading h2{font-size:clamp(34px,4.5vw,50px)}
+.story-form{background:#0d1220;border-color:#303a55}.story-form input,.story-form select{background:#171e30;border-color:#3a4560}
+.story-option{background:linear-gradient(145deg,#292641,#1a2234);border-color:#4b4c70}.story-option:hover{border-color:var(--accent);box-shadow:0 8px 25px #c7ff5e14}
+.recap-stats>div{background:#0f1625;border-color:#35415b}.recap-highlight{background:#27213f}.recap-ending{background:#172c2a}
+.create-section{background:linear-gradient(125deg,#1b2235,#121827);border-color:#ffffff17}
+.create-form input,.create-form select,.create-form textarea{background:#0d1321;border-color:#38425b}
+.inspiration-section{padding-top:55px;padding-bottom:65px}
+.prompt-card{border:1px solid #ffffff1c;border-radius:18px;box-shadow:0 12px 30px #0002;transition:transform .2s,border .2s}
+.prompt-card:hover{transform:translateY(-5px);border-color:#c7ff5e88}
+.ai-preview{background:radial-gradient(circle at 10% 40%,#ad91ff26,transparent 35%),linear-gradient(120deg,#171d2e,#101522);border-color:#ad91ff55}
+.footer{max-width:1500px}
+@media(max-width:1000px){.app-shell{grid-template-columns:205px minmax(0,1fr);gap:17px;padding:15px 16px 0}.app-content>.hero{padding:36px 24px;min-height:380px}.app-content .hero h1{font-size:clamp(40px,5vw,60px)}}
+@media(max-width:700px){.app-shell{display:block;padding:10px 12px 0}.sidebar{min-height:0;max-height:none;margin:0 0 13px;padding:9px;top:0;border-radius:14px}.sidebar-heading,.sidebar-bottom,.sidebar-group-label{display:none}.sidebar-nav{display:flex;flex-direction:row;overflow-x:auto;gap:6px;scrollbar-width:none}.sidebar-link{width:auto;min-height:40px;flex:0 0 auto;white-space:nowrap;padding:8px 11px;font-size:11px}.app-content>.hero{display:flex;flex-direction:column;min-height:0;padding:29px 20px 23px;margin-bottom:12px;gap:0}.app-content .hero h1{font-size:clamp(42px,12vw,60px);letter-spacing:-3px}.app-content .hero-art{height:205px;width:100%;order:-1}.app-content .planet-main{width:112px;height:112px;font-size:32px}.app-content .orbit-one{width:240px;height:120px}.app-content .orbit-two{width:300px;height:160px}.app-content .hero-stats{gap:12px;margin-top:27px;flex-wrap:wrap}.app-content .hero-stats strong{font-size:21px}.app-content .hero-stats small{font-size:9px}.app-content .daily-section,.app-content .explore-section{padding:25px 4px}.daily-card{padding:27px 21px;min-height:0}.scenario-grid{grid-template-columns:1fr}.card-art{height:155px}.app-content .story-maker{margin:0 0 40px;padding:28px 17px}.app-content .create-section{margin:0 0 40px;padding:27px 18px}.app-content .ai-preview{margin:0 0 40px}.app-content .how-section{padding:35px 8px}.topbar nav{display:none}}
+@media(prefers-reduced-motion:reduce){.scenario-card,.prompt-card,.button{transition:none}}
