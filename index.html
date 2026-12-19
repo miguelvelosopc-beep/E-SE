@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131d">
-  <meta name="description" content="E-SE? Explore realidades alternativas, escolha caminhos e descubra o que poderia acontecer.">
+  <meta name="description" content="Crie histórias interativas, escolha caminhos e receba sua retrospectiva E-SE Wrapped. Explore realidades alternativas.">\n  <meta property="og:type" content="website">\n  <meta property="og:title" content="E-SE? — Sua história, suas escolhas">\n  <meta property="og:description" content="Crie uma história interativa e descubra seu final.">\n  <meta property="og:url" content="https://miguelvelosopc-beep.github.io/E-SE/">\n  <meta property="og:image" content="https://miguelvelosopc-beep.github.io/E-SE/assets/og-cover.svg">\n  <link rel="manifest" href="manifest.webmanifest">
   <title>E-SE? — E se o mundo escolhesse diferente?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,7 +98,7 @@
       </div>
       <div id="story-recap" class="story-recap" hidden aria-live="polite">
         <div class="recap-top"><div><p class="eyebrow">E-SE WRAPPED · SUA RETROSPECTIVA</p><h3 id="recap-title">Sua história</h3></div><span class="recap-year">EDIÇÃO ESPECIAL</span></div>
-        <p id="recap-intro" class="recap-intro"></p><div class="recap-stats" id="recap-stats"></div><div class="recap-highlight"><span>SEU MOMENTO MAIS MARCANTE</span><h4 id="recap-highlight-title"></h4><p id="recap-highlight-text"></p></div><div class="recap-ending"><span>O FINAL QUE VOCÊ ESCREVEU</span><h4 id="recap-ending-title"></h4><p id="recap-ending-text"></p></div><div class="recap-actions"><button class="button button-primary" id="story-restart" type="button">Criar outra história ↻</button><button class="button button-outline" id="story-copy" type="button">Copiar retrospectiva</button></div>
+        <p id="recap-intro" class="recap-intro"></p><div class="recap-stats" id="recap-stats"></div><div class="recap-highlight"><span>SEU MOMENTO MAIS MARCANTE</span><h4 id="recap-highlight-title"></h4><p id="recap-highlight-text"></p></div><div class="recap-ending"><span>O FINAL QUE VOCÊ ESCREVEU</span><h4 id="recap-ending-title"></h4><p id="recap-ending-text"></p></div><div class="recap-actions"><button class="button button-primary" id="story-restart" type="button">Criar outra história ↻</button><button class="button button-outline" id="story-copy" type="button">Copiar retrospectiva</button><button class="button button-outline" id="story-share" type="button">Criar link compartilhável ↗</button><button class="button button-outline" id="story-card" type="button">Baixar cartão PNG ↓</button></div>
       </div>
     </section>
     <section class="ai-preview" aria-labelledby="ai-title">
@@ -120,6 +120,6 @@
     <small>Os relatos enviados ao repositório podem ficar públicos.</small>
   </dialog>
   <div class="cookie-banner" id="cookie-banner" hidden><div><strong>Suas escolhas importam.</strong><p>Usamos armazenamento local para lembrar suas preferências e progresso. Não carregamos analytics nesta versão.</p><a href="legal/cookies.html">Saiba mais</a></div><div class="cookie-actions"><button class="button button-outline" id="cookie-reject" type="button">Recusar opcionais</button><button class="button button-primary" id="cookie-accept" type="button">Aceitar</button></div></div>
-  <script src="app.js"></script>
+  <script src="app.js"></script>\n  <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
