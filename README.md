@@ -3,7 +3,7 @@
 Plataforma interativa de cenários hipotéticos. Leia uma situação, escolha um caminho e descubra uma consequência possível.
 
 ## Estado atual
-Primeira versão frontend (MVP) em HTML, CSS e JavaScript puro. Funciona sem conta e sem backend. As escolhas e votos ficam apenas no armazenamento local do navegador; ainda não são compartilhados entre visitantes.
+Primeira versão frontend (MVP) em HTML, CSS e JavaScript puro. Funciona sem conta e sem backend. As escolhas e votos de cenários ficam no navegador. Histórias podem ser compartilhadas por links que transportam os dados codificados na própria URL; não há banco de dados ou sincronização de contas.
 
 ## Executar localmente
 Abra `index.html` no navegador. Para desenvolvimento, também pode usar qualquer servidor estático.
@@ -16,7 +16,7 @@ Abra `index.html` no navegador. Para desenvolvimento, também pode usar qualquer
 - Criador de histórias em cinco capítulos, com consequências entre decisões.
 - Retrospectiva E-SE Wrapped com link compartilhável, visualização por link e cartão PNG.
 - Montador de histórias em cinco capítulos, com decisões ramificadas e retrospectiva personalizada no estilo Wrapped.
-- Histórico local das últimas dez histórias concluídas e opção de copiar a retrospectiva.
+- Histórico local resumido das últimas dez histórias concluídas e opção de copiar a retrospectiva.
 - Votação local para comparar escolhas neste dispositivo.
 - Criador de cenários local com pré-visualização.
 - Central de feedback com formulários públicos do GitHub para bugs e sugestões.
