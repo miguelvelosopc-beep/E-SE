@@ -1,4 +1,4 @@
-const CACHE_NAME="ese-static-v1";
+const CACHE_NAME="ese-static-v2";
 const CORE=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/favicon.svg","./assets/pwa-icon.svg","./assets/scene-history.svg","./assets/scene-science.svg","./assets/scene-society.svg","./assets/scene-daily.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
