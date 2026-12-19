@@ -1,0 +1,36 @@
+name: Reportar um bug
+description: Avise sobre algo que não está funcionando no E-SE.
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Obrigado por ajudar! Não inclua senhas, documentos, endereço ou qualquer dado pessoal."
+  - type: textarea
+    id: summary
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema de forma simples.
+      placeholder: Ao clicar em...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir?
+      description: Quais passos fazem o problema aparecer?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que você esperava que acontecesse?
+    validations:
+      required: false
+  - type: input
+    id: device
+    attributes:
+      label: Navegador e dispositivo (opcional)
+      placeholder: Chrome no Android
+    validations:
+      required: false
