@@ -28,7 +28,7 @@ Este documento separa o que já existe no MVP do que ainda precisa ser feito. N�
 - [ ] Testar leitores de tela, teclado, zoom 200% e dispositivos móveis reais.
 - [ ] Definir política de retenção, segurança, backup e resposta a incidentes se backend for criado.
 - [ ] Hospedar fontes localmente ou documentar/revisar a conexão externa.
-- [ ] Registrar e configurar domínio com responsável legal maior de idade; confirmar disponibilidade e titularidade.
+- [ ] Habilitar GitHub Pages em Settings → Pages → Source → GitHub Actions (a integração não tem permissão para criar o Pages automaticamente).\n- [ ] Executar novamente o workflow e confirmar deploy verde.\n- [ ] Registrar e configurar domínio com responsável legal maior de idade; confirmar disponibilidade e titularidade.
 - [ ] Verificar domínio no GitHub, configurar DNS e habilitar HTTPS.
 - [ ] Revisar cabeçalhos de segurança e página de contato real.
 - [ ] Testar links, diálogos, formulário e persistência nos navegadores suportados.
