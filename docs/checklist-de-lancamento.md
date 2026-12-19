@@ -11,6 +11,8 @@ Este documento separa o que já existe no MVP do que ainda precisa ser feito. N�
 - [x] Coleta mínima: sem conta, login, e-mail ou dados pessoais no formulário.
 - [x] Nenhuma ferramenta de analytics carregada.
 - [x] Central de feedback com formulários separados para bugs e sugestões (Issues do GitHub; relatos podem ser públicos).
+- [x] Galeria de inspirações clicáveis e ilustrações SVG originais nas cartas.
+- [x] Prévia ilustrativa da futura simulação de internet, identificada como recurso em desenvolvimento.
 - [x] Aviso explícito de que a IA ainda está em desenvolvimento e não analisa hipóteses nesta versão.
 - [x] Conteúdo do formulário salvo apenas no navegador.
 - [x] Estrutura semântica, rótulos, texto alternativo para a ilustração abstrata, foco visível e navegação por teclado.
@@ -35,7 +37,7 @@ Este documento separa o que já existe no MVP do que ainda precisa ser feito. N�
 ## Limitações conhecidas
 - Votos não são globais: cada navegador mantém sua própria contagem local.
 - Cenários criados não são publicados nem compartilhados.
-- Não há backend, contas, moderação, pagamentos, analytics, painel administrativo ou análise por IA.
+- Não há backend, contas, moderação, pagamentos, analytics, painel administrativo, análise por IA, geração de imagens ou simulação real da internet.
 - O feedback usa GitHub Issues e não deve receber dados pessoais; as publicações podem ser públicas.
 - Os documentos legais são modelos e não garantem conformidade.
 
