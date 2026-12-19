@@ -10,6 +10,8 @@ Este documento separa o que já existe no MVP do que ainda precisa ser feito. N�
 - [x] Formulário de cenário com confirmação de armazenamento local.
 - [x] Coleta mínima: sem conta, login, e-mail ou dados pessoais no formulário.
 - [x] Nenhuma ferramenta de analytics carregada.
+- [x] Central de feedback com formulários separados para bugs e sugestões (Issues do GitHub; relatos podem ser públicos).
+- [x] Aviso explícito de que a IA ainda está em desenvolvimento e não analisa hipóteses nesta versão.
 - [x] Conteúdo do formulário salvo apenas no navegador.
 - [x] Estrutura semântica, rótulos, texto alternativo para a ilustração abstrata, foco visível e navegação por teclado.
 - [x] Layout responsivo e respeito a preferência de movimento reduzido.
@@ -33,7 +35,8 @@ Este documento separa o que já existe no MVP do que ainda precisa ser feito. N�
 ## Limitações conhecidas
 - Votos não são globais: cada navegador mantém sua própria contagem local.
 - Cenários criados não são publicados nem compartilhados.
-- Não há backend, contas, moderação, pagamentos, analytics ou painel administrativo.
+- Não há backend, contas, moderação, pagamentos, analytics, painel administrativo ou análise por IA.
+- O feedback usa GitHub Issues e não deve receber dados pessoais; as publicações podem ser públicas.
 - Os documentos legais são modelos e não garantem conformidade.
 
 ## Testes manuais mínimos
