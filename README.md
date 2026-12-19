@@ -12,7 +12,7 @@ Abra `index.html` no navegador. Para desenvolvimento, também pode usar qualquer
 - Cenário em destaque e catálogo por categoria, com ilustrações SVG originais.
 - Galeria de ideias clicáveis para preencher o criador de cenários.
 - Prévia visual da futura simulação de internet alternativa.
-- Narrativas com escolhas e finais alternativos.
+- Narrativas com escolhas e finais alternativos.\n- Montador de histórias em cinco capítulos, com decisões ramificadas e retrospectiva personalizada no estilo Wrapped.\n- Histórico local das últimas dez histórias concluídas e opção de copiar a retrospectiva.
 - Votação local para comparar escolhas neste dispositivo.
 - Criador de cenários local com pré-visualização.
 - Central de feedback com formulários públicos do GitHub para bugs e sugestões.
