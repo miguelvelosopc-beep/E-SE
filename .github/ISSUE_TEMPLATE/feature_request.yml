@@ -1,0 +1,28 @@
+name: Sugerir uma melhoria
+description: Compartilhe uma ideia para deixar o E-SE melhor.
+title: "[IDEIA] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Conte sua ideia. Não inclua informações pessoais ou confidenciais."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Que problema ou necessidade isso resolveria?
+      placeholder: Sinto falta de...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Como você imagina esse recurso?
+      placeholder: Seria legal se...
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alguma alternativa?
+    validations:
+      required: false
