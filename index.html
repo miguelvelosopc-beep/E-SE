@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">\n  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -18,7 +19,7 @@
     <nav aria-label="Navegação principal">
       <a href="#explorar">Explorar</a><a href="#como-funciona">Como funciona</a><a href="#criar">Criar</a>
     </nav>
-    <button class="button button-small button-outline" id="random-top" type="button">Surpreenda-me ↗</button>
+    <div class="top-actions"><button class="button button-small button-outline" id="feedback-open" type="button">Feedback</button><button class="button button-small button-outline" id="random-top" type="button">Surpreenda-me ↗</button></div>
   </header>
 
   <main id="conteudo">
@@ -60,20 +61,32 @@
     </section>
 
     <section class="create-section" id="criar">
-      <div><p class="eyebrow">SUA IMAGINAÇÃO É O LIMITE</p><h2>Qual é o seu<br>“e se...”?</h2><p class="muted">Crie uma hipótese e experimente uma primeira versão. Nesta versão inicial, ela fica salva apenas neste navegador.</p></div>
+      <div><p class="eyebrow">SUA IMAGINAÇÃO É O LIMITE</p><h2>Qual é o seu<br>“e se...”?</h2><p class="muted">Escreva uma hipótese e monte o cenário inicial. Por enquanto, ele fica salvo apenas neste navegador; a análise por IA ainda será conectada numa próxima etapa.</p></div>
       <form id="create-form" class="create-form">
         <label for="new-title">Sua pergunta</label><input id="new-title" maxlength="100" required placeholder="E se os sonhos fossem compartilháveis?">
         <label for="new-category">Categoria</label><select id="new-category"><option>Ciência</option><option>História</option><option>Sociedade</option><option>Cotidiano</option></select>
         <label for="new-description">Contexto</label><textarea id="new-description" maxlength="280" required rows="3" placeholder="Conte em poucas palavras como seria essa realidade..."></textarea>
-        <label class="consent"><input id="local-consent" type="checkbox" required> Entendo que o cenário ficará salvo apenas neste dispositivo.</label><button class="button button-primary" type="submit">Criar meu cenário ↗</button><p class="form-note">Não inclua dados pessoais. O conteúdo não é enviado para um servidor.</p>
+        <label class="consent"><input id="local-consent" type="checkbox" required> Entendo que o cenário ficará salvo apenas neste dispositivo.</label><button class="button button-primary" type="submit">Criar meu cenário ↗</button><p class="form-note">Não inclua dados pessoais. O conteúdo não é enviado para um servidor nem analisado por IA nesta versão.</p>
       </form>
+    </section>
+    <section class="ai-preview" aria-labelledby="ai-title">
+      <div class="ai-orb" aria-hidden="true"><span>✳</span></div>
+      <div class="ai-copy"><p class="eyebrow">PRÓXIMA EVOLUÇÃO</p><h2 id="ai-title">Sua ideia merece ir <span>mais longe.</span></h2><p>Estamos preparando uma experiência em que uma IA interpreta sua hipótese, descreve uma realidade alternativa e cria consequências e novas escolhas.</p><div class="ai-steps"><span>01 · Interpretar</span><span>02 · Imaginar consequências</span><span>03 · Criar ramificações</span></div><span class="ai-status">ANÁLISE POR IA — EM DESENVOLVIMENTO</span></div>
     </section>
   </main>
 
-  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">?</span><span>E-SE<span class="brand-dot">.</span></span></a><p>O mundo é feito de escolhas. E se?</p><div class="footer-links"><a href="legal/privacidade.html">Privacidade</a><a href="legal/termos.html">Termos</a><a href="legal/cookies.html">Cookies</a><a href="legal/reembolsos.html">Reembolsos</a><a href="legal/empresa.html">Sobre</a><button id="cookie-settings" type="button">Preferências de cookies</button></div><small>© <span id="year"></span> E-SE? — Projeto independente.</small></footer>
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">?</span><span>E-SE<span class="brand-dot">.</span></span></a><p>O mundo é feito de escolhas. E se?</p><div class="footer-links"><a href="legal/privacidade.html">Privacidade</a><a href="legal/termos.html">Termos</a><a href="legal/cookies.html">Cookies</a><a href="legal/reembolsos.html">Reembolsos</a><a href="legal/empresa.html">Sobre</a><button id="cookie-settings" type="button">Preferências de cookies</button><button id="feedback-footer" type="button">Enviar feedback</button></div><small>© <span id="year"></span> E-SE? — Projeto independente.</small></footer>
 
   <dialog id="scenario-dialog" class="scenario-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Fechar cenário">×</button><p class="eyebrow" id="dialog-category"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><div id="dialog-choices" class="choice-list"></div><div id="dialog-result" class="result-panel" aria-live="polite" hidden></div><div class="vote-row"><span>Qual caminho você escolheria?</span><strong id="vote-count">0 votos neste dispositivo</strong></div></dialog>
 
+  <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
+    <button class="dialog-close" id="feedback-close" type="button" aria-label="Fechar feedback">×</button>
+    <p class="eyebrow">AJUDE A MELHORAR O E-SE</p><h2 id="feedback-title">Encontrou algo estranho?</h2>
+    <p>Escolha o tipo de feedback. O formulário será aberto no GitHub; não envie senhas, documentos ou dados pessoais.</p>
+    <a class="feedback-option" href="https://github.com/miguelvelosopc-beep/E-SE/issues/new?template=bug_report.yml" target="_blank" rel="noopener noreferrer"><strong>🐛 Reportar um bug</strong><span>Algo não funciona, apareceu um erro ou a página quebrou.</span></a>
+    <a class="feedback-option" href="https://github.com/miguelvelosopc-beep/E-SE/issues/new?template=feature_request.yml" target="_blank" rel="noopener noreferrer"><strong>💡 Sugerir uma melhoria</strong><span>Uma ideia de recurso, mudança ou experiência.</span></a>
+    <small>Os relatos enviados ao repositório podem ficar públicos.</small>
+  </dialog>
   <div class="cookie-banner" id="cookie-banner" hidden><div><strong>Suas escolhas importam.</strong><p>Usamos armazenamento local para lembrar suas preferências e progresso. Não carregamos analytics nesta versão.</p><a href="legal/cookies.html">Saiba mais</a></div><div class="cookie-actions"><button class="button button-outline" id="cookie-reject" type="button">Recusar opcionais</button><button class="button button-primary" id="cookie-accept" type="button">Aceitar</button></div></div>
   <script src="app.js"></script>
 </body>
