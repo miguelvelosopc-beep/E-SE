@@ -5,9 +5,9 @@ O endereço gratuito planejado para o projeto é:
 
 https://miguelvelosopc-beep.github.io/E-SE/
 
-Ele não exige compra de domínio. Só deve ser divulgado como ativo depois que a execução do GitHub Actions terminar com sucesso e a página abrir publicamente.
+Ele não exige compra de domínio. A publicação ainda está bloqueada porque o GitHub Pages não foi habilitado no repositório; o workflow tentou criar o site e recebeu `Resource not accessible by integration`. A página só deve ser divulgada como ativa depois que a configuração manual abaixo for feita e a execução do GitHub Actions terminar com sucesso.
 
-## Domínio próprio
+## Habilitar a hospedagem gratuita agora\n1. Abra o repositório [E-SE no GitHub](https://github.com/miguelvelosopc-beep/E-SE).\n2. Entre em **Settings → Pages**.\n3. Em **Build and deployment → Source**, selecione **GitHub Actions** e salve.\n4. Abra **Actions → Deploy E-SE to GitHub Pages** e execute **Run workflow** na branch `main` se o deploy não iniciar sozinho.\n5. Aguarde o resultado verde e teste `https://miguelvelosopc-beep.github.io/E-SE/`.\n\nA integração conectada consegue enviar arquivos e commits, mas não tem permissão para criar o site Pages por meio da API; por isso essa ativação precisa ser feita na interface do GitHub pelo administrador do repositório.\n\n## Domínio próprio
 Sugestão de nome para pesquisar: `ese.com.br`. A disponibilidade não foi confirmada. Consulte diretamente o [Registro.br](https://registro.br/) antes de qualquer decisão. O Registro.br trata nomes com e sem hífen como equivalentes para comparação; portanto, `e-se.com.br` e `ese.com.br` não são duas opções independentes se uma delas já pertencer a alguém.
 
 **Titularidade:** o Registro.br informa que o registro por pessoa física exige maioridade. Como o criador do projeto é adolescente, um responsável legal deve decidir se será o titular e conduzir o cadastro e eventual pagamento com os próprios dados verdadeiros. Não use dados de outra pessoa sem autorização. Não compartilhe CPF, endereço ou documentos no repositório.
