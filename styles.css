@@ -75,3 +75,18 @@
 @media print{body{background:#fff!important;color:#111!important}.topbar,.footer,.cookie-banner,.recap-actions,.story-form,.story-showcase{display:none!important}.story-maker,.story-recap{border:0!important;background:#fff!important;color:#111!important;box-shadow:none!important}.recap-intro,.recap-highlight p,.recap-ending p{color:#222!important}.recap-stats>div{background:#f3f3f3!important;color:#111!important}}
 
 .recap-journey{margin-top:22px;padding:20px;border:1px solid #44415f;border-radius:14px;background:#171b2a}.recap-journey>h4{margin:0 0 14px;font:700 12px "Space Grotesk";letter-spacing:1px;color:#d7d0f4}.journey-item{position:relative;padding:0 0 18px 18px;margin-left:5px;border-left:2px solid #62568e}.journey-item:last-child{padding-bottom:0;border-left-color:transparent}.journey-item:before{content:"";position:absolute;left:-6px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #b5f36b20}.journey-item>span{display:block;font-size:8px;letter-spacing:1px;color:var(--accent);font-weight:800}.journey-item strong{display:block;margin:4px 0;font:600 15px "Space Grotesk"}.journey-item p{margin:0;color:#bfc6d5;font-size:11px;line-height:1.5}
+
+/* Navegação principal por abas */
+.workspace-nav{max-width:1144px;margin:12px auto 35px;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#1b2232,#151a27)}
+.workspace-intro{margin-bottom:20px}.workspace-intro h2{font:700 clamp(24px,3vw,32px)/1.1 "Space Grotesk";margin:6px 0}.workspace-intro>p:last-child{color:var(--muted);font-size:12px;margin:0}
+.workspace-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.workspace-tab{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;min-height:104px;padding:15px;border:1px solid #343d51;border-radius:13px;background:#111724;color:var(--text);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.workspace-tab:hover{border-color:var(--purple);transform:translateY(-2px)}.workspace-tab.active{border-color:var(--accent);background:#222d2b;box-shadow:inset 0 0 0 1px #b5f36b22}
+.workspace-tab>span{font:700 10px "Space Grotesk";color:var(--accent)}.workspace-tab strong{font:600 15px "Space Grotesk"}.workspace-tab small{font-size:10px;color:var(--muted)}
+.tab-panel[hidden]{display:none}.tab-panel.active{animation:tab-in .22s ease-out}
+@keyframes tab-in{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.tab-panel>.daily-section,.tab-panel>.explore-section,.tab-panel>.how-section,.tab-panel>.inspiration-section{max-width:1144px}
+.tab-panel>.create-section{max-width:1144px;margin:0 auto 70px}
+.tab-panel>.story-maker{margin-bottom:70px}
+@media(max-width:850px){.workspace-nav{margin:12px 18px 28px;padding:20px}.workspace-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.workspace-nav{margin:10px 12px 24px;padding:17px}.workspace-tabs{gap:8px}.workspace-tab{min-height:92px;padding:12px}.workspace-tab strong{font-size:13px}.workspace-tab small{font-size:9px}.tab-panel>.create-section{margin:0 12px 50px}}
