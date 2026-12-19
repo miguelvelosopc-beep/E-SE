@@ -79,6 +79,28 @@
         <label class="consent"><input id="local-consent" type="checkbox" required> Entendo que o cenário ficará salvo apenas neste dispositivo.</label><button class="button button-primary" type="submit">Criar meu cenário ↗</button><p class="form-note">Não inclua dados pessoais. Nesta versão, o cenário fica no seu navegador; a IA ainda não gera imagens nem conteúdo automaticamente.</p>
       </form>
     </section>
+    <section class="story-maker" id="montar-historia" aria-labelledby="story-maker-title">
+      <div class="story-heading"><p class="eyebrow">SUA VIDA, SEU ROTEIRO, SEU FINAL</p><h2 id="story-maker-title">Monte uma história.<br><span>Descubra quem você se tornou.</span></h2><p>Faça escolhas, atravesse reviravoltas e receba uma retrospectiva no estilo Wrapped: seus momentos, decisões, conquistas e o final da sua jornada.</p></div>
+      <div class="story-layout">
+        <form id="story-form" class="story-form">
+          <label for="story-name">Como sua história vai se chamar?</label><input id="story-name" maxlength="55" required placeholder="Ex.: O último verão em Orion">
+          <label for="story-genre">Escolha o universo</label><select id="story-genre"><option value="fantasia">Fantasia e magia</option><option value="mistério">Mistério e investigação</option><option value="ficção científica">Ficção científica</option><option value="aventura">Aventura</option><option value="cotidiano">Vida cotidiana</option><option value="terror leve">Suspense e terror leve</option></select>
+          <label for="story-hero">Quem é o personagem principal?</label><input id="story-hero" maxlength="45" required placeholder="Nome do personagem">
+          <label for="story-mood">Qual clima você quer?</label><select id="story-mood"><option>Épico e emocionante</option><option>Engraçado e caótico</option><option>Sombrio e misterioso</option><option>Esperançoso e inspirador</option><option>Cheio de reviravoltas</option></select>
+          <button class="button button-primary" type="submit">Começar minha história ↗</button>
+          <p class="form-note">A história é montada localmente neste navegador. Não precisa criar conta.</p>
+        </form>
+        <div class="story-showcase"><div class="story-cover"><span>YOUR STORY · E-SE</span><b>✦</b><strong>Uma vida<br>em capítulos.</strong><small>O final depende das suas escolhas.</small></div><div class="story-teaser"><span class="feed-label">SUA RETROSPECTIVA</span><h3>Seu ano em uma história.</h3><p>Decisão mais corajosa, maior reviravolta, personagem marcante e o final que você construiu.</p><div class="story-mini-stats"><span><b>∞</b> caminhos</span><span><b>01</b> final único</span></div></div></div>
+      </div>
+      <div id="story-play" class="story-play" hidden aria-live="polite">
+        <div class="story-progress"><span id="story-step-label">CAPÍTULO 01</span><span id="story-progress-text">0 de 5 escolhas</span></div><div class="story-progress-track"><i id="story-progress-bar"></i></div>
+        <p class="eyebrow" id="story-chapter-kicker">O COMEÇO</p><h3 id="story-chapter-title"></h3><p id="story-chapter-text"></p><div id="story-options" class="story-options"></div>
+      </div>
+      <div id="story-recap" class="story-recap" hidden aria-live="polite">
+        <div class="recap-top"><div><p class="eyebrow">E-SE WRAPPED · SUA RETROSPECTIVA</p><h3 id="recap-title">Sua história</h3></div><span class="recap-year">EDIÇÃO ESPECIAL</span></div>
+        <p id="recap-intro" class="recap-intro"></p><div class="recap-stats" id="recap-stats"></div><div class="recap-highlight"><span>SEU MOMENTO MAIS MARCANTE</span><h4 id="recap-highlight-title"></h4><p id="recap-highlight-text"></p></div><div class="recap-ending"><span>O FINAL QUE VOCÊ ESCREVEU</span><h4 id="recap-ending-title"></h4><p id="recap-ending-text"></p></div><div class="recap-actions"><button class="button button-primary" id="story-restart" type="button">Criar outra história ↻</button><button class="button button-outline" id="story-copy" type="button">Copiar retrospectiva</button></div>
+      </div>
+    </section>
     <section class="ai-preview" aria-labelledby="ai-title">
       <div class="ai-orb" aria-hidden="true"><span>✳</span><i></i><b></b></div>
       <div class="ai-copy"><p class="eyebrow">PRÓXIMA EVOLUÇÃO</p><h2 id="ai-title">Sua ideia merece ir <span>mais longe.</span></h2><p>A experiência completa vai além de um texto: a IA poderá criar uma imagem original do seu mundo, simular manchetes, posts, comentários, memes e tendências que poderiam surgir nessa realidade.</p><div class="future-preview"><div class="future-image"><span>IMAGEM DO SEU UNIVERSO</span><b>✧</b></div><div class="future-feed"><span class="feed-label">INTERNET NESSA REALIDADE · SIMULAÇÃO</span><p><b>@jornal_do_amanha</b> · manchete alternativa</p><p>“A descoberta mudou tudo: especialistas tentam entender o novo mundo.”</p><small>#ESe #MundoAlternativo</small></div></div><div class="ai-steps"><span>01 · Interpretar</span><span>02 · Imaginar consequências</span><span>03 · Simular a internet</span><span>04 · Criar ramificações</span></div><span class="ai-status">IA + IMAGENS + INTERNET ALTERNATIVA — EM DESENVOLVIMENTO</span></div>
