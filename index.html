@@ -39,17 +39,14 @@
     </section>
 
 
-    <section class="workspace-nav" aria-label="Seções do E-SE">
-      <div class="workspace-intro"><p class="eyebrow">COMECE POR AQUI</p><h2>O que você quer fazer?</h2><p>As ferramentas estão organizadas em abas para deixar tudo mais simples.</p></div>
-      <div class="workspace-tabs" role="tablist" aria-label="Ferramentas principais">
-        <button class="workspace-tab active" id="tab-explorar" role="tab" aria-selected="true" aria-controls="panel-explorar" data-tab="explorar" type="button"><span>01</span><strong>Explorar</strong><small>Descubra cenários</small></button>
-        <button class="workspace-tab" id="tab-historia" role="tab" aria-selected="false" aria-controls="panel-historia" data-tab="historia" type="button"><span>02</span><strong>Montar história</strong><small>Crie seu Wrapped</small></button>
-        <button class="workspace-tab" id="tab-criar" role="tab" aria-selected="false" aria-controls="panel-criar" data-tab="criar" type="button"><span>03</span><strong>Criar cenário</strong><small>Invente um universo</small></button>
-        <button class="workspace-tab" id="tab-recursos" role="tab" aria-selected="false" aria-controls="panel-recursos" data-tab="recursos" type="button"><span>04</span><strong>Como funciona</strong><small>Ideias e novidades</small></button>
-      </div>
-    </section>
-
-    <div class="tab-panel active" id="panel-explorar" role="tabpanel" aria-labelledby="tab-explorar" data-tab-panel="explorar">
+<div class="app-shell"><aside class="sidebar" aria-label="Menu principal"><div class="sidebar-heading"><span class="sidebar-kicker">MENU PRINCIPAL</span><span class="sidebar-caption">Seu espaço de criação</span></div><nav class="sidebar-nav" role="tablist" aria-orientation="vertical" aria-label="Categorias do E-SE">
+<button class="sidebar-link active" id="nav-explorar" role="tab" aria-selected="true" aria-controls="panel-explorar" data-tab="explorar" type="button"><span class="sidebar-icon">⌂</span><span>Explorar</span></button>
+<button class="sidebar-link" id="nav-historia" role="tab" aria-selected="false" aria-controls="panel-historia" data-tab="historia" type="button"><span class="sidebar-icon">▤</span><span>Montar história</span></button>
+<button class="sidebar-link" id="nav-criar" role="tab" aria-selected="false" aria-controls="panel-criar" data-tab="criar" type="button"><span class="sidebar-icon">＋</span><span>Criar cenário</span></button><span class="sidebar-group-label">DESCOBRIR</span>
+<button class="sidebar-link" id="nav-ideias" role="tab" aria-selected="false" aria-controls="panel-ideias" data-tab="ideias" type="button"><span class="sidebar-icon">✧</span><span>Inspirações</span></button>
+<button class="sidebar-link" id="nav-como" role="tab" aria-selected="false" aria-controls="panel-como" data-tab="como" type="button"><span class="sidebar-icon">ⓘ</span><span>Como funciona</span></button>
+<button class="sidebar-link" id="nav-novidades" role="tab" aria-selected="false" aria-controls="panel-novidades" data-tab="novidades" type="button"><span class="sidebar-icon">✦</span><span>Novidades</span></button></nav><div class="sidebar-bottom"><span class="sidebar-status-dot"></span><span>Experiência E-SE</span></div></aside><div class="app-content">
+<section class="tab-panel" id="panel-explorar" role="tabpanel" aria-labelledby="nav-explorar" data-tab-panel="explorar" >
     <section class="daily-section" id="daily">
       <div class="section-kicker">✳ PERGUNTA DO DIA</div>
       <div class="daily-card">
@@ -67,34 +64,8 @@
       <div class="scenario-grid" id="scenario-grid" aria-live="polite"></div>
     </section>
 
-    <section class="how-section" id="como-funciona">
-      <div><p class="eyebrow">SIMPLES ASSIM</p><h2>Uma hipótese.<br><span>Mil caminhos.</span></h2><p class="muted">Cada cenário é uma pequena porta para uma realidade que nunca aconteceu — mas que podemos imaginar juntos.</p></div>
-      <div class="steps"><article><b>01</b><div><h3>Escolha um cenário</h3><p>Comece com uma pergunta capaz de virar o mundo de cabeça para baixo.</p></div></article><article><b>02</b><div><h3>Tome suas decisões</h3><p>Escolha entre caminhos e acompanhe as consequências da sua realidade.</p></div></article><article><b>03</b><div><h3>Compare possibilidades</h3><p>Veja como outras pessoas pensariam — neste MVP, os votos ficam no seu dispositivo.</p></div></article></div>
-    </section>
 
-    <section class="inspiration-section" aria-labelledby="inspiration-title">
-      <div class="section-heading"><div><p class="eyebrow">NÃO SABE POR ONDE COMEÇAR?</p><h2 id="inspiration-title">Ideias que abrem <span>portais.</span></h2></div><p>Toque em uma ideia para transformá-la<br>no seu próximo universo.</p></div>
-      <div class="prompt-gallery">
-        <button class="prompt-card prompt-ocean" type="button" data-prompt="E se os oceanos brilhassem à noite?" data-context="O plâncton e os ecossistemas marinhos desenvolveram bioluminescência em escala gigantesca. Como isso mudaria cidades costeiras, turismo e a vida marinha?"><span class="prompt-art" aria-hidden="true">✧</span><span class="prompt-tag">NATUREZA</span><strong>E se os oceanos brilhassem?</strong><small>Uma Terra iluminada pelo mar</small></button>
-        <button class="prompt-card prompt-moon" type="button" data-prompt="E se a humanidade tivesse colonizado a Lua em 1969?" data-context="A chegada à Lua abriu uma corrida de colonização espacial décadas antes. Imagine cidades lunares, política, economia e cultura fora da Terra."><span class="prompt-art" aria-hidden="true">◒</span><span class="prompt-tag">ESPAÇO</span><strong>E se vivêssemos na Lua?</strong><small>Uma nova casa fora da Terra</small></button>
-        <button class="prompt-card prompt-web" type="button" data-prompt="E se a internet tivesse surgido na Idade Média?" data-context="Imagine redes de informação conectando reinos, universidades e comerciantes medievais. Como seriam notícias, memes, conflitos e amizades?"><span class="prompt-art" aria-hidden="true">⌘</span><span class="prompt-tag">INTERNET</span><strong>E se a internet fosse medieval?</strong><small>Feed, memes e reinos conectados</small></button>
-        <button class="prompt-card prompt-time" type="button" data-prompt="E se pudéssemos visitar o nosso futuro?" data-context="A humanidade descobre uma forma de observar possíveis futuros, mas cada pessoa vê uma versão diferente. O que mudaria nas decisões de hoje?"><span class="prompt-art" aria-hidden="true">◷</span><span class="prompt-tag">TEMPO</span><strong>E se víssemos o futuro?</strong><small>O amanhã vira assunto de hoje</small></button>
-      </div>
-    </section>
-
-    </div>
-    <div class="tab-panel" id="panel-criar" role="tabpanel" aria-labelledby="tab-criar" data-tab-panel="criar" hidden>
-    <section class="create-section" id="criar">
-      <div><p class="eyebrow">SUA IMAGINAÇÃO É O LIMITE</p><h2>Qual é o seu<br>“e se...”?</h2><p class="muted">Escreva uma hipótese ou escolha uma inspiração. A versão atual salva seu rascunho neste navegador; a criação automática por IA será ativada quando o serviço seguro estiver conectado.</p></div>
-      <form id="create-form" class="create-form">
-        <label for="new-title">Sua pergunta</label><input id="new-title" maxlength="100" required placeholder="E se os sonhos fossem compartilháveis?"><div class="prompt-hint">Dica: comece com “E se...” e imagine uma mudança que alteraria o mundo.</div>
-        <label for="new-category">Categoria</label><select id="new-category"><option>Ciência</option><option>História</option><option>Sociedade</option><option>Cotidiano</option></select>
-        <label for="new-description">Contexto</label><textarea id="new-description" maxlength="500" required rows="4" placeholder="O que mudou? Como isso afetaria pessoas, cidades, ciência e cultura?"></textarea><div class="idea-actions"><button class="idea-chip" type="button" id="surprise-idea">✦ Me dê uma ideia</button><span>Quanto mais contexto, melhor a futura análise.</span></div>
-        <label class="consent"><input id="local-consent" type="checkbox" required> Entendo que o cenário ficará salvo apenas neste dispositivo.</label><button class="button button-primary" type="submit">Criar meu cenário ↗</button><p class="form-note">Não inclua dados pessoais. Nesta versão, o cenário fica no seu navegador; a IA ainda não gera imagens nem conteúdo automaticamente.</p>
-      </form>
-    </section>
-    </div>
-    <div class="tab-panel" id="panel-historia" role="tabpanel" aria-labelledby="tab-historia" data-tab-panel="historia" hidden>
+</section><section class="tab-panel" id="panel-historia" role="tabpanel" aria-labelledby="nav-historia" data-tab-panel="historia" hidden>
     <section class="story-maker" id="montar-historia" aria-labelledby="story-maker-title">
       <div class="story-heading"><p class="eyebrow">SUA VIDA, SEU ROTEIRO, SEU FINAL</p><h2 id="story-maker-title">Monte uma história.<br><span>Descubra quem você se tornou.</span></h2><p>Faça escolhas, atravesse reviravoltas e receba uma retrospectiva no estilo Wrapped: seus momentos, decisões, conquistas e o final da sua jornada.</p></div>
       <div class="story-layout">
@@ -117,13 +88,42 @@
         <p id="recap-intro" class="recap-intro"></p><div class="recap-stats" id="recap-stats"></div><div class="recap-journey" id="recap-journey"><h4>OS CAPÍTULOS DA SUA JORNADA</h4></div><div class="recap-highlight"><span>SEU MOMENTO MAIS MARCANTE</span><h4 id="recap-highlight-title"></h4><p id="recap-highlight-text"></p></div><div class="recap-ending"><span>O FINAL QUE VOCÊ ESCREVEU</span><h4 id="recap-ending-title"></h4><p id="recap-ending-text"></p></div><div class="recap-actions"><button class="button button-primary" id="story-restart" type="button">Criar outra história ↻</button><button class="button button-outline" id="story-copy" type="button">Copiar retrospectiva</button><button class="button button-outline" id="story-share" type="button">Criar link compartilhável ↗</button><button class="button button-outline" id="story-card" type="button">Baixar cartão PNG ↓</button></div>
       </div>
     </section>
-    </div>
-    <div class="tab-panel" id="panel-recursos" role="tabpanel" aria-labelledby="tab-recursos" data-tab-panel="recursos" hidden>
+</section><section class="tab-panel" id="panel-criar" role="tabpanel" aria-labelledby="nav-criar" data-tab-panel="criar" hidden>
+    <section class="create-section" id="criar">
+      <div><p class="eyebrow">SUA IMAGINAÇÃO É O LIMITE</p><h2>Qual é o seu<br>“e se...”?</h2><p class="muted">Escreva uma hipótese ou escolha uma inspiração. A versão atual salva seu rascunho neste navegador; a criação automática por IA será ativada quando o serviço seguro estiver conectado.</p></div>
+      <form id="create-form" class="create-form">
+        <label for="new-title">Sua pergunta</label><input id="new-title" maxlength="100" required placeholder="E se os sonhos fossem compartilháveis?"><div class="prompt-hint">Dica: comece com “E se...” e imagine uma mudança que alteraria o mundo.</div>
+        <label for="new-category">Categoria</label><select id="new-category"><option>Ciência</option><option>História</option><option>Sociedade</option><option>Cotidiano</option></select>
+        <label for="new-description">Contexto</label><textarea id="new-description" maxlength="500" required rows="4" placeholder="O que mudou? Como isso afetaria pessoas, cidades, ciência e cultura?"></textarea><div class="idea-actions"><button class="idea-chip" type="button" id="surprise-idea">✦ Me dê uma ideia</button><span>Quanto mais contexto, melhor a futura análise.</span></div>
+        <label class="consent"><input id="local-consent" type="checkbox" required> Entendo que o cenário ficará salvo apenas neste dispositivo.</label><button class="button button-primary" type="submit">Criar meu cenário ↗</button><p class="form-note">Não inclua dados pessoais. Nesta versão, o cenário fica no seu navegador; a IA ainda não gera imagens nem conteúdo automaticamente.</p>
+      </form>
+    </section>
+</section><section class="tab-panel" id="panel-ideias" role="tabpanel" aria-labelledby="nav-ideias" data-tab-panel="ideias" hidden>
+    <section class="inspiration-section" aria-labelledby="inspiration-title">
+      <div class="section-heading"><div><p class="eyebrow">NÃO SABE POR ONDE COMEÇAR?</p><h2 id="inspiration-title">Ideias que abrem <span>portais.</span></h2></div><p>Toque em uma ideia para transformá-la<br>no seu próximo universo.</p></div>
+      <div class="prompt-gallery">
+        <button class="prompt-card prompt-ocean" type="button" data-prompt="E se os oceanos brilhassem à noite?" data-context="O plâncton e os ecossistemas marinhos desenvolveram bioluminescência em escala gigantesca. Como isso mudaria cidades costeiras, turismo e a vida marinha?"><span class="prompt-art" aria-hidden="true">✧</span><span class="prompt-tag">NATUREZA</span><strong>E se os oceanos brilhassem?</strong><small>Uma Terra iluminada pelo mar</small></button>
+        <button class="prompt-card prompt-moon" type="button" data-prompt="E se a humanidade tivesse colonizado a Lua em 1969?" data-context="A chegada à Lua abriu uma corrida de colonização espacial décadas antes. Imagine cidades lunares, política, economia e cultura fora da Terra."><span class="prompt-art" aria-hidden="true">◒</span><span class="prompt-tag">ESPAÇO</span><strong>E se vivêssemos na Lua?</strong><small>Uma nova casa fora da Terra</small></button>
+        <button class="prompt-card prompt-web" type="button" data-prompt="E se a internet tivesse surgido na Idade Média?" data-context="Imagine redes de informação conectando reinos, universidades e comerciantes medievais. Como seriam notícias, memes, conflitos e amizades?"><span class="prompt-art" aria-hidden="true">⌘</span><span class="prompt-tag">INTERNET</span><strong>E se a internet fosse medieval?</strong><small>Feed, memes e reinos conectados</small></button>
+        <button class="prompt-card prompt-time" type="button" data-prompt="E se pudéssemos visitar o nosso futuro?" data-context="A humanidade descobre uma forma de observar possíveis futuros, mas cada pessoa vê uma versão diferente. O que mudaria nas decisões de hoje?"><span class="prompt-art" aria-hidden="true">◷</span><span class="prompt-tag">TEMPO</span><strong>E se víssemos o futuro?</strong><small>O amanhã vira assunto de hoje</small></button>
+      </div>
+    </section>
+
+
+</section><section class="tab-panel" id="panel-como" role="tabpanel" aria-labelledby="nav-como" data-tab-panel="como" hidden>
+    <section class="how-section" id="como-funciona">
+      <div><p class="eyebrow">SIMPLES ASSIM</p><h2>Uma hipótese.<br><span>Mil caminhos.</span></h2><p class="muted">Cada cenário é uma pequena porta para uma realidade que nunca aconteceu — mas que podemos imaginar juntos.</p></div>
+      <div class="steps"><article><b>01</b><div><h3>Escolha um cenário</h3><p>Comece com uma pergunta capaz de virar o mundo de cabeça para baixo.</p></div></article><article><b>02</b><div><h3>Tome suas decisões</h3><p>Escolha entre caminhos e acompanhe as consequências da sua realidade.</p></div></article><article><b>03</b><div><h3>Compare possibilidades</h3><p>Veja como outras pessoas pensariam — neste MVP, os votos ficam no seu dispositivo.</p></div></article></div>
+    </section>
+
+
+</section><section class="tab-panel" id="panel-novidades" role="tabpanel" aria-labelledby="nav-novidades" data-tab-panel="novidades" hidden>
     <section class="ai-preview" aria-labelledby="ai-title">
       <div class="ai-orb" aria-hidden="true"><span>✳</span><i></i><b></b></div>
       <div class="ai-copy"><p class="eyebrow">PRÓXIMA EVOLUÇÃO</p><h2 id="ai-title">Sua ideia merece ir <span>mais longe.</span></h2><p>A experiência completa vai além de um texto: a IA poderá criar uma imagem original do seu mundo, simular manchetes, posts, comentários, memes e tendências que poderiam surgir nessa realidade.</p><div class="future-preview"><div class="future-image"><span>IMAGEM DO SEU UNIVERSO</span><b>✧</b></div><div class="future-feed"><span class="feed-label">INTERNET NESSA REALIDADE · SIMULAÇÃO</span><p><b>@jornal_do_amanha</b> · manchete alternativa</p><p>“A descoberta mudou tudo: especialistas tentam entender o novo mundo.”</p><small>#ESe #MundoAlternativo</small></div></div><div class="ai-steps"><span>01 · Interpretar</span><span>02 · Imaginar consequências</span><span>03 · Simular a internet</span><span>04 · Criar ramificações</span></div><span class="ai-status">IA + IMAGENS + INTERNET ALTERNATIVA — EM DESENVOLVIMENTO</span></div>
     </section>
-    </div>
+</section>
+</div></div>
   </main>
 
   <footer class="footer"><a class="brand" href="#"><span class="brand-mark">?</span><span>E-SE<span class="brand-dot">.</span></span></a><p>O mundo é feito de escolhas. E se?</p><div class="footer-links"><a href="legal/privacidade.html">Privacidade</a><a href="legal/termos.html">Termos</a><a href="legal/cookies.html">Cookies</a><a href="legal/reembolsos.html">Reembolsos</a><a href="legal/empresa.html">Sobre</a><button id="cookie-settings" type="button">Preferências de cookies</button><button id="feedback-footer" type="button">Enviar feedback</button></div><small>© <span id="year"></span> E-SE? — Projeto independente.</small></footer>
