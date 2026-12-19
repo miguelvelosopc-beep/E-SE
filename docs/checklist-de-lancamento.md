@@ -28,13 +28,13 @@ Este documento separa o que já existe no MVP do que ainda precisa ser feito. N�
 - [ ] Testar leitores de tela, teclado, zoom 200% e dispositivos móveis reais.
 - [ ] Definir política de retenção, segurança, backup e resposta a incidentes se backend for criado.
 - [ ] Hospedar fontes localmente ou documentar/revisar a conexão externa.
-- [ ] Configurar domínio, HTTPS, cabeçalhos de segurança e página de contato real.
+- [ ] Registrar e configurar domínio com responsável legal maior de idade; confirmar disponibilidade e titularidade.\n- [ ] Verificar domínio no GitHub, configurar DNS e habilitar HTTPS.\n- [ ] Revisar cabeçalhos de segurança e página de contato real.
 - [ ] Testar links, diálogos, formulário e persistência nos navegadores suportados.
 - [ ] Se adicionar analytics, embeds, login ou pagamentos, atualizar consentimento, inventário de dados e políticas antes de ativar.
 - [ ] Se vender algo, definir preços, cancelamento, suporte e reembolso conforme a lei aplicável.
 - [ ] Definir licença do código e termos de uso de conteúdo enviado por usuários.
 
-## Limitações conhecidas
+## Limitações conhecidas\n- O link compartilhável contém os dados da história no próprio endereço; não incluir nomes reais, dados pessoais ou informações privadas.\n- A instalação PWA e o cache offline dependem do suporte do navegador e de HTTPS; testar em Android e desktop.
 - Votos não são globais: cada navegador mantém sua própria contagem local.
 - Cenários criados não são publicados nem compartilhados.
 - Não há backend, contas, moderação, pagamentos, analytics, painel administrativo, análise por IA, geração de imagens ou simulação real da internet.
