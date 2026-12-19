@@ -1,0 +1,19 @@
+{
+  "name": "E-SE? — Histórias e realidades alternativas",
+  "short_name": "E-SE?",
+  "description": "Crie histórias interativas e descubra seu final.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10131d",
+  "theme_color": "#10131d",
+  "icons": [
+    {
+      "src": "assets/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
