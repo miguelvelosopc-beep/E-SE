@@ -35,7 +35,7 @@ Abra `index.html` no navegador. Para desenvolvimento, também pode usar qualquer
 - `.github/ISSUE_TEMPLATE/`: formulários de bug e sugestão.
 
 ## Domínio e publicação
-Consulte [docs/dominio-e-publicacao.md](docs/dominio-e-publicacao.md) para endereço GitHub Pages, requisitos do Registro.br e configuração de DNS. O domínio próprio ainda não foi registrado nem verificado.
+Consulte [docs/dominio-e-publicacao.md](docs/dominio-e-publicacao.md) para endereço GitHub Pages, requisitos do Registro.br e configuração de DNS. O domínio próprio ainda não foi registrado nem verificado. A hospedagem GitHub Pages também aguarda ativação manual em Settings → Pages → Source → GitHub Actions; veja o guia.
 
 ## Antes de publicar ou monetizar
 Os documentos legais são modelos iniciais e contêm campos que precisam ser preenchidos com dados verdadeiros. Revise-os com profissional qualificado conforme o país/estado de operação, especialmente LGPD, direitos autorais, pagamentos, reembolsos e regras para menores. Não anuncie conformidade jurídica garantida.
